@@ -1,0 +1,12 @@
+# Project specific
+.gemini/
+brain/
+*.log
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# IDEs
+.vscode/
+.idea/

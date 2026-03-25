@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>DevPortfolio | William</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='25' fill='%230b1527'/><path d='M35 30 L15 50 L35 70' stroke='%2389acff' stroke-width='12' stroke-linecap='round' stroke-linejoin='round' fill='none'/><path d='M65 30 L85 50 L65 70' stroke='%2389acff' stroke-width='12' stroke-linecap='round' stroke-linejoin='round' fill='none'/><path d='M55 20 L45 80' stroke='%2300dcfd' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>"
+        type="image/svg+xml">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script type="module" src="https://unpkg.com/@splinetool/viewer/build/spline-viewer.js"></script>
+    <style>
+        /* Prevents Flash of Unstyled Content (FOUC) before GSAP hero timeline */
+        body {
+            visibility: hidden;
+        }
+
+        /* Pre-hide hero elements so GSAP fromTo starts cleanly */
+        nav,
+        #hero-badge,
+        #hero-text,
+        #hero-para,
+        #hero-buttons,
+        #hero-image {
+            opacity: 0;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary-container": "#739eff",
+                        "surface": "#060e20",
+                        "on-surface-variant": "#a3aac4",
+                        "error-container": "#9f0519",
+                        "on-primary-fixed-variant": "#002966",
+                        "tertiary": "#7ae6ff",
+                        "surface-container-highest": "#192540",
+                        "on-tertiary-fixed": "#00343d",
+                        "on-background": "#dee5ff",
+                        "primary-fixed-dim": "#5a90ff",
+                        "primary": "#89acff",
+                        "inverse-on-surface": "#4d556b",
+                        "secondary-container": "#006d35",
+                        "primary-fixed": "#739eff",
+                        "error": "#ff716c",
+                        "on-primary-container": "#002053",
+                        "surface-tint": "#89acff",
+                        "on-tertiary": "#005360",
+                        "background": "#060e20",
+                        "surface-dim": "#060e20",
+                        "primary-dim": "#0f6df3",
+                        "surface-container-lowest": "#000000",
+                        "on-tertiary-fixed-variant": "#005361",
+                        "tertiary-fixed-dim": "#00cdec",
+                        "surface-container-high": "#141f38",
+                        "outline-variant": "#40485d",
+                        "secondary-dim": "#24f07e",
+                        "on-secondary-fixed": "#004820",
+                        "on-primary": "#002b6a",
+                        "on-error-container": "#ffa8a3",
+                        "secondary": "#3fff8b",
+                        "tertiary-container": "#00dcfd",
+                        "secondary-fixed": "#3fff8b",
+                        "on-tertiary-container": "#004955",
+                        "inverse-primary": "#0059cb",
+                        "surface-bright": "#1f2b49",
+                        "outline": "#6d758c",
+                        "inverse-surface": "#faf8ff",
+                        "on-secondary-fixed-variant": "#006832",
+                        "surface-container-low": "#091328",
+                        "error-dim": "#d7383b",
+                        "on-secondary": "#005d2c",
+                        "secondary-fixed-dim": "#24f07e",
+                        "on-secondary-container": "#e3ffe4",
+                        "on-error": "#490006",
+                        "tertiary-dim": "#00cdec",
+                        "surface-variant": "#192540",
+                        "on-surface": "#dee5ff",
+                        "tertiary-fixed": "#00dcfd",
+                        "on-primary-fixed": "#000000",
+                        "surface-container": "#0f1930"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="selection:bg-secondary/30">
+    <!-- TopNavBar -->
+    <nav class="fixed top-0 w-full z-50 bg-[#060e20]/60 backdrop-blur-xl">
+        <div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto w-full">
+            <a href="#hero"
+                class="scale-letter-link text-xl font-bold tracking-tighter text-[#dee5ff] font-manrope flex items-center">DevPortfolio</a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a class="scale-letter-link font-manrope text-sm font-medium tracking-tight text-[#89acff] border-b-2 border-[#89acff] pb-1 flex items-center"
+                    href="#hero">Hero</a>
+                <a class="scale-letter-link font-manrope text-sm font-medium tracking-tight text-[#a3aac4] hover:text-[#dee5ff] transition-colors duration-300 flex items-center"
+                    href="#skills">Skills</a>
+                <a class="scale-letter-link font-manrope text-sm font-medium tracking-tight text-[#a3aac4] hover:text-[#dee5ff] transition-colors duration-300 flex items-center"
+                    href="#experience">Experience</a>
+                <a class="scale-letter-link font-manrope text-sm font-medium tracking-tight text-[#a3aac4] hover:text-[#dee5ff] transition-colors duration-300 flex items-center"
+                    href="#projects">Projects</a>
+                <a class="scale-letter-link font-manrope text-sm font-medium tracking-tight text-[#a3aac4] hover:text-[#dee5ff] transition-colors duration-300 flex items-center"
+                    href="#education">Education</a>
+                <a class="scale-letter-link font-manrope text-sm font-medium tracking-tight text-[#a3aac4] hover:text-[#dee5ff] transition-colors duration-300 flex items-center"
+                    href="#contact">Contact</a>
+            </div>
+            <a href="https://dofwtblipdsnmtvbryxu.supabase.co/storage/v1/object/sign/web404/William_Alape_cv.pdf?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8wYTM0YjkxYS0wMzBjLTQ3ZmItYjdiMy04NGQzYWI3ZGI2Y2YiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJ3ZWI0MDQvV2lsbGlhbV9BbGFwZV9jdi5wZGYiLCJpYXQiOjE3NzQ0NzM3NzAsImV4cCI6MTgyODkwNTc3MH0.m6-N8mcvJxk8sqUE4p-qM91VZtU7sehGyt_26JkBos0"
+                target="_blank" rel="noopener noreferrer"
+                class="bg-primary text-on-primary px-6 py-2 rounded-full font-manrope text-sm font-bold scale-95 active:scale-90 transition-all duration-300 hover:shadow-[0_0_20px_rgba(137,172,255,0.3)] inline-block">
+                Download CV
+            </a>
+        </div>
+    </nav>
+    <main class="pt-24">
+        <!-- Hero Section -->
+        <section
+            class="relative w-full overflow-hidden px-8 pt-4 pb-12 md:pt-6 md:pb-16 lg:pt-8 lg:pb-20 flex items-center"
+            id="hero">
+
+            <!-- Vanta.js Interactive Network Background -->
+            <div id="vanta-bg" class="absolute inset-0 z-0 w-full h-full"></div>
+
+            <!-- Foreground Content -->
+            <div
+                class="relative z-10 max-w-7xl mx-auto w-full flex flex-col md:flex-row items-center justify-between gap-12 lg:gap-16">
+                <!-- Text Container -->
+                <div class="flex-1 space-y-6 lg:space-y-8 max-w-2xl">
+                    <div id="hero-badge"
+                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold uppercase tracking-widest">
+                        <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+                        Available for Work
+                    </div>
+                    <div id="hero-text">
+                        <h1
+                            class="scale-letter-heading font-headline text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tighter leading-tight text-on-surface mb-2 lg:mb-4">
+                            William <span
+                                class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
+                                Alape</span><br>Rivera
+                        </h1>
+                        <h2
+                            class="font-headline text-2xl md:text-3xl lg:text-4xl font-semibold text-primary tracking-tight">
+                            Software Engineer
+                        </h2>
+                    </div>
+                    <p id="hero-para" class="text-on-surface-variant text-base md:text-lg max-w-xl leading-relaxed">
+                        A Student with a solid background as an Account Contact Center Manager. Expert in leading
+                        professional teams and managing high-level stakeholder relationships, merging strategic vision
+                        with the development of scalable systems."
+                    </p>
+                    <div id="hero-buttons" class="flex flex-wrap gap-4 pt-4">
+                        <a href="https://github.com/Williamalaperivera" target="_blank"
+                            class="evervault-btn group relative overflow-hidden bg-primary text-on-primary px-8 py-4 rounded-full font-manrope font-bold hover:shadow-[0_0_30px_rgba(137,172,255,0.4)] transition-all flex items-center justify-center">
+                            <span
+                                class="relative z-10 pointer-events-none w-full h-full flex items-center justify-center">View
+                                Projects</span>
+                            <div
+                                class="evervault-canvas absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-r from-secondary to-primary mix-blend-overlay opacity-50">
+                                </div>
+                                <div
+                                    class="evervault-text absolute -inset-4 text-[8px] font-mono leading-none text-white opacity-70 mix-blend-overlay break-all">
+                                </div>
+                            </div>
+                        </a>
+                        <a href="https://w.app/smartappers" target="_blank"
+                            class="evervault-btn group relative overflow-hidden px-8 py-4 rounded-full border border-secondary/30 bg-secondary/10 hover:bg-secondary/20 hover:shadow-[0_0_20px_rgba(63,255,139,0.2)] transition-all text-secondary font-manrope font-bold">
+                            <span
+                                class="relative z-10 pointer-events-none w-full h-full flex items-center justify-center gap-2">
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                                    <path
+                                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.94 3.659 1.437 5.634 1.437h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                                </svg>
+                                WhatsApp
+                            </span>
+                            <div
+                                class="evervault-canvas absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-r from-secondary to-primary mix-blend-overlay opacity-50">
+                                </div>
+                                <div
+                                    class="evervault-text absolute -inset-4 text-[8px] font-mono leading-none text-secondary opacity-70 mix-blend-overlay break-all">
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Image Container -->
+                <div id="hero-image" class="flex-none relative w-full max-w-[280px] lg:max-w-[340px] mx-auto md:mx-0">
+                    <div
+                        class="absolute -inset-4 bg-gradient-to-tr from-primary/20 to-secondary/20 blur-3xl rounded-full">
+                    </div>
+                    <div
+                        class="relative rounded-2xl overflow-hidden aspect-square md:aspect-[4/5] bg-surface-container-high border border-outline-variant/10 shadow-2xl">
+                        <img alt="Professional Profile"
+                            class="w-full h-full object-cover mix-blend-luminosity hover:mix-blend-normal transition-all duration-700"
+                            data-alt="Professional portrait of a male developer"
+                            src="https://dofwtblipdsnmtvbryxu.supabase.co/storage/v1/object/sign/web404/portafolioProfilePNG.png?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV8wYTM0YjkxYS0wMzBjLTQ3ZmItYjdiMy04NGQzYWI3ZGI2Y2YiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJ3ZWI0MDQvcG9ydGFmb2xpb1Byb2ZpbGVQTkcucG5nIiwiaWF0IjoxNzc0MDI0Mjc5LCJleHAiOjE4MDU1NjAyNzl9.KrXI8XuXo9nGZli0O7xBwBhr_NKAGYTiHgJ6ALsCrpk" />
+                    </div>
+                </div>
+        </section>
+
+
+        <!-- Skills Grid -->
+        <section class="relative px-8 py-16 md:py-20 bg-[#02050e] overflow-hidden" id="skills">
+            <!-- Constellation Particles Canvas -->
+            <canvas id="skills-particles" class="absolute inset-0 w-full h-full z-0 pointer-events-auto"></canvas>
+            
+            <div class="max-w-7xl mx-auto relative z-10 pointer-events-none">
+                <h2 class="font-headline text-3xl md:text-5xl font-extrabold mb-12 tracking-tight text-center pointer-events-auto">Core <span
+                        class="text-[#4ade80]">Expertise</span></h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pointer-events-auto">
+                    
+                    <!-- Card 1: Backend & Cloud -->
+                    <div class="glass-card bg-[rgba(5,10,20,0.65)] backdrop-blur-[12px] rounded-2xl border border-[#4ade80]/30 hover:border-[#4ade80] transition-all duration-500 p-6 flex flex-col items-center group/card shadow-[0_8px_32px_rgba(0,0,0,0.5)] hover:shadow-[0_0_30px_rgba(74,222,128,0.4)] hover:bg-[rgba(74,222,128,0.05)]">
+                        <div class="w-12 h-12 rounded-full bg-[#4ade80]/10 flex items-center justify-center mb-4 group-hover/card:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-[#4ade80] text-2xl">dns</span>
+                        </div>
+                        <h3 class="font-headline text-lg font-bold text-[#dee5ff] mb-6 text-center">Backend & Cloud</h3>
+                        
+                        <div class="grid grid-cols-2 gap-x-6 gap-y-4 w-full">
+                            <div class="flex flex-col items-center gap-2 group cursor-default hover:-translate-y-1 transition-transform">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" class="w-8 h-8 group-hover:drop-shadow-[0_0_8px_#4ade80] transition-all" alt="Java">
+                                <span class="font-bold text-[11px] text-[#a3aac4] group-hover:text-white transition-colors">Java</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2 group cursor-default hover:-translate-y-1 transition-transform">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" class="w-8 h-8 group-hover:drop-shadow-[0_0_8px_#4ade80] transition-all" alt="Python">
+                                <span class="font-bold text-[11px] text-[#a3aac4] group-hover:text-white transition-colors">Python</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2 group cursor-default hover:-translate-y-1 transition-transform">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flask/flask-original.svg" class="w-8 h-8 group-hover:drop-shadow-[0_0_8px_#4ade80] transition-all invert" alt="Flask">
+                                <span class="font-bold text-[11px] text-[#a3aac4] group-hover:text-white transition-colors">Flask</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2 group cursor-default hover:-translate-y-1 transition-transform">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg" class="w-8 h-8 group-hover:drop-shadow-[0_0_8px_#4ade80] transition-all invert" alt="Django">
+                                <span class="font-bold text-[11px] text-[#a3aac4] group-hover:text-white transition-colors">Django</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2 group cursor-default hover:-translate-y-1 transition-transform">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" class="w-8 h-8 group-hover:drop-shadow-[0_0_8px_#4ade80] transition-all" alt="Git">
+                                <span class="font-bold text-[11px] text-[#a3aac4] group-hover:text-white transition-colors">Git</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2 group cursor-default hover:-translate-y-1 transition-transform">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" class="w-8 h-8 group-hover:drop-shadow-[0_0_8px_#4ade80] transition-all" alt="Docker">
+                                <span class="font-bold text-[11px] text-[#a3aac4] group-hover:text-white transition-colors">Docker</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Data & Automation -->
+                    <div class="glass-card bg-[rgba(5,10,20,0.65)] backdrop-blur-[12px] rounded-2xl border border-[#4ade80]/30 hover:border-[#4ade80] transition-all duration-500 p-6 flex flex-col items-center group/card shadow-[0_8px_32px_rgba(0,0,0,0.5)] hover:shadow-[0_0_30px_rgba(74,222,128,0.4)] hover:bg-[rgba(74,222,128,0.05)]">
+                        <div class="w-12 h-12 rounded-full bg-[#4ade80]/10 flex items-center justify-center mb-4 group-hover/card:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-[#4ade80] text-2xl">insights</span>
+                        </div>
+                        <h3 class="font-headline text-lg font-bold text-[#dee5ff] mb-6 text-center">Data & Automation</h3>
+                        
+                        <div class="flex flex-col gap-6 w-full mt-2 lg:mt-6">
+                            <div class="flex items-center gap-4 group cursor-default hover:translate-x-1 transition-transform">
+                                <div class="w-10 h-10 rounded border border-[#4ade80]/20 bg-[#4ade80]/5 flex items-center justify-center group-hover:border-[#4ade80]/60 transition-colors">
+                                    <span class="material-symbols-outlined text-[#a3aac4] group-hover:text-[#4ade80] group-hover:drop-shadow-[0_0_8px_#4ade80] transition-all">bar_chart</span>
+                                </div>
+                                <span class="font-bold text-[13px] text-[#a3aac4] group-hover:text-white transition-colors">Power BI</span>
+                            </div>
+                            <div class="flex items-center gap-4 group cursor-default hover:translate-x-1 transition-transform">
+                                <div class="w-10 h-10 rounded border border-[#4ade80]/20 bg-[#4ade80]/5 flex items-center justify-center group-hover:border-[#4ade80]/60 transition-colors">
+                                    <span class="material-symbols-outlined text-[#a3aac4] group-hover:text-[#4ade80] group-hover:drop-shadow-[0_0_8px_#4ade80] transition-all">table_chart</span>
+                                </div>
+                                <span class="font-bold text-[13px] text-[#a3aac4] group-hover:text-white transition-colors flex-1">Advanced Excel <span class="block text-[10px] font-normal opacity-70">(Automation)</span></span>
+                            </div>
+                            <div class="flex items-center gap-4 group cursor-default hover:translate-x-1 transition-transform">
+                                <div class="w-10 h-10 rounded border border-[#4ade80]/20 bg-[#4ade80]/5 flex items-center justify-center group-hover:border-[#4ade80]/60 transition-colors">
+                                    <span class="material-symbols-outlined text-[#a3aac4] group-hover:text-[#4ade80] group-hover:drop-shadow-[0_0_8px_#4ade80] transition-all">monitoring</span>
+                                </div>
+                                <span class="font-bold text-[13px] text-[#a3aac4] group-hover:text-white transition-colors">Analytics</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Frontend & Design -->
+                    <div class="glass-card bg-[rgba(5,10,20,0.65)] backdrop-blur-[12px] rounded-2xl border border-[#4ade80]/30 hover:border-[#4ade80] transition-all duration-500 p-6 flex flex-col items-center group/card shadow-[0_8px_32px_rgba(0,0,0,0.5)] hover:shadow-[0_0_30px_rgba(74,222,128,0.4)] hover:bg-[rgba(74,222,128,0.05)]">
+                        <div class="w-12 h-12 rounded-full bg-[#4ade80]/10 flex items-center justify-center mb-4 group-hover/card:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-[#4ade80] text-2xl">brush</span>
+                        </div>
+                        <h3 class="font-headline text-lg font-bold text-[#dee5ff] mb-6 text-center">Frontend & Design</h3>
+                        
+                        <div class="grid grid-cols-2 gap-x-6 gap-y-4 w-full">
+                            <div class="flex flex-col items-center gap-2 group cursor-default hover:-translate-y-1 transition-transform">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" class="w-8 h-8 group-hover:drop-shadow-[0_0_8px_#4ade80] transition-all" alt="React">
+                                <span class="font-bold text-[11px] text-[#a3aac4] group-hover:text-white transition-colors">React</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2 group cursor-default hover:-translate-y-1 transition-transform">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" class="w-8 h-8 group-hover:drop-shadow-[0_0_8px_#4ade80] transition-all" alt="Tailwind">
+                                <span class="font-bold text-[11px] text-[#a3aac4] group-hover:text-white transition-colors">Tailwind CSS</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2 group cursor-default hover:-translate-y-1 transition-transform">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg" class="w-8 h-8 group-hover:drop-shadow-[0_0_8px_#4ade80] transition-all" alt="Bootstrap">
+                                <span class="font-bold text-[11px] text-[#a3aac4] group-hover:text-white transition-colors">Bootstrap</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2 group cursor-default hover:-translate-y-1 transition-transform">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg" class="w-8 h-8 group-hover:drop-shadow-[0_0_8px_#4ade80] transition-all" alt="Figma">
+                                <span class="font-bold text-[11px] text-[#a3aac4] group-hover:text-white transition-colors">Figma</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2 group cursor-default hover:-translate-y-1 transition-transform">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg" class="w-8 h-8 group-hover:drop-shadow-[0_0_8px_#4ade80] transition-all" alt="HTML">
+                                <span class="font-bold text-[11px] text-[#a3aac4] group-hover:text-white transition-colors">HTML</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-2 group cursor-default hover:-translate-y-1 transition-transform">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" class="w-8 h-8 group-hover:drop-shadow-[0_0_8px_#4ade80] transition-all" alt="CSS">
+                                <span class="font-bold text-[11px] text-[#a3aac4] group-hover:text-white transition-colors">CSS</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Operations Architecture -->
+                    <div class="glass-card bg-[rgba(5,10,20,0.65)] backdrop-blur-[12px] rounded-2xl border border-[#4ade80]/30 hover:border-[#4ade80] transition-all duration-500 p-6 flex flex-col items-center group/card shadow-[0_8px_32px_rgba(0,0,0,0.5)] hover:shadow-[0_0_30px_rgba(74,222,128,0.4)] hover:bg-[rgba(74,222,128,0.05)]">
+                        <div class="w-12 h-12 rounded-full bg-[#4ade80]/10 flex items-center justify-center mb-4 group-hover/card:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-[#4ade80] text-2xl">architecture</span>
+                        </div>
+                        <h3 class="font-headline text-lg font-bold text-[#dee5ff] mb-6 text-center">Operations Architecture</h3>
+                        
+                        <div class="flex flex-col gap-6 w-full mt-2 lg:mt-6">
+                            <div class="flex items-center gap-4 group cursor-default hover:translate-x-1 transition-transform">
+                                <div class="w-10 h-10 rounded border border-[#4ade80]/20 bg-[#4ade80]/5 flex items-center justify-center group-hover:border-[#4ade80]/60 transition-colors flex-shrink-0">
+                                    <span class="material-symbols-outlined text-[#a3aac4] group-hover:text-[#4ade80] group-hover:drop-shadow-[0_0_8px_#4ade80] transition-all">query_stats</span>
+                                </div>
+                                <span class="font-bold text-[13px] text-[#a3aac4] group-hover:text-white transition-colors">KPI Analysis</span>
+                            </div>
+                            <div class="flex items-center gap-4 group cursor-default hover:translate-x-1 transition-transform">
+                                <div class="w-10 h-10 rounded border border-[#4ade80]/20 bg-[#4ade80]/5 flex items-center justify-center group-hover:border-[#4ade80]/60 transition-colors flex-shrink-0">
+                                    <span class="material-symbols-outlined text-[#a3aac4] group-hover:text-[#4ade80] group-hover:drop-shadow-[0_0_8px_#4ade80] transition-all">partner_exchange</span>
+                                </div>
+                                <span class="font-bold text-[13px] text-[#a3aac4] group-hover:text-white transition-colors">Strategic Planning</span>
+                            </div>
+                            <div class="flex items-center gap-4 group cursor-default hover:translate-x-1 transition-transform">
+                                <div class="w-10 h-10 rounded border border-[#4ade80]/20 bg-[#4ade80]/5 flex items-center justify-center group-hover:border-[#4ade80]/60 transition-colors flex-shrink-0">
+                                    <span class="material-symbols-outlined text-[#a3aac4] group-hover:text-[#4ade80] group-hover:drop-shadow-[0_0_8px_#4ade80] transition-all">manage_accounts</span>
+                                </div>
+                                <span class="font-bold text-[13px] text-[#a3aac4] group-hover:text-white transition-colors leading-tight">Operations Management</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Infinite Tech Marquee -->
+            <div
+                class="w-full overflow-hidden mt-20 relative before:absolute before:inset-y-0 before:left-0 before:w-16 md:before:w-32 before:bg-gradient-to-r before:from-[#060e20] before:to-transparent before:z-10 after:absolute after:inset-y-0 after:right-0 after:w-16 md:after:w-32 after:bg-gradient-to-l after:from-[#060e20] after:to-transparent after:z-10">
+                <div class="flex w-max animate-infinite-slider hover:[animation-play-state:paused] items-center">
+                    <!-- Original Set -->
+                    <div class="flex gap-16 md:gap-24 px-8 md:px-12 items-center">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg"
+                            alt="GitHub"
+                            class="h-8 md:h-12 w-auto opacity-40 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300 invert" />
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg"
+                            alt="React"
+                            class="h-8 md:h-12 w-auto opacity-40 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300" />
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/android/android-original.svg"
+                            alt="Android"
+                            class="h-8 md:h-12 w-auto opacity-40 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300" />
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg"
+                            alt="HTML5"
+                            class="h-8 md:h-12 w-auto opacity-40 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300" />
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg"
+                            alt="CSS3"
+                            class="h-8 md:h-12 w-auto opacity-40 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300" />
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
+                            alt="JavaScript"
+                            class="h-8 md:h-12 w-auto opacity-40 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300" />
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg"
+                            alt="Python"
+                            class="h-8 md:h-12 w-auto opacity-40 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300" />
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flask/flask-original.svg"
+                            alt="Flask"
+                            class="h-8 md:h-12 w-auto opacity-40 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300 invert" />
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg"
+                            alt="Bootstrap"
+                            class="h-8 md:h-12 w-auto opacity-40 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300" />
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg"
+                            alt="Tailwind CSS"
+                            class="h-8 md:h-12 w-auto opacity-40 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300" />
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg"
+                            alt="Java"
+                            class="h-8 md:h-12 w-auto opacity-40 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300" />
+                        <img src="https://api.iconify.design/vscode-icons:file-type-excel.svg" alt="Excel"
+                            class="h-8 md:h-12 w-auto opacity-40 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300" />
+                        <img src="https://api.iconify.design/logos:microsoft-power-bi.svg" alt="Power BI"
+                            class="h-8 md:h-12 w-auto opacity-40 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300" />
+                    </div>
+                    <!-- Duplicate Set for Seamless Loop -->
+                    <div class="flex gap-16 md:gap-24 px-8 md:px-12 items-center" aria-hidden="true">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg"
+                            alt="GitHub"
+                            class="h-8 md:h-12 w-auto opacity-40 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300 invert" />
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg"
+                            alt="React"
+                            class="h-8 md:h-12 w-auto opacity-40 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300" />
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/android/android-original.svg"
+                            alt="Android"
+                            class="h-8 md:h-12 w-auto opacity-40 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300" />
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg"
+                            alt="HTML5"
+                            class="h-8 md:h-12 w-auto opacity-40 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300" />
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg"
+                            alt="CSS3"
+                            class="h-8 md:h-12 w-auto opacity-40 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300" />
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
+                            alt="JavaScript"
+                            class="h-8 md:h-12 w-auto opacity-40 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300" />
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg"
+                            alt="Python"
+                            class="h-8 md:h-12 w-auto opacity-40 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300" />
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flask/flask-original.svg"
+                            alt="Flask"
+                            class="h-8 md:h-12 w-auto opacity-40 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300 invert" />
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg"
+                            alt="Bootstrap"
+                            class="h-8 md:h-12 w-auto opacity-40 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300" />
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg"
+                            alt="Tailwind CSS"
+                            class="h-8 md:h-12 w-auto opacity-40 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300" />
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg"
+                            alt="Java"
+                            class="h-8 md:h-12 w-auto opacity-40 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300" />
+                        <img src="https://api.iconify.design/vscode-icons:file-type-excel.svg" alt="Excel"
+                            class="h-8 md:h-12 w-auto opacity-40 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300" />
+                        <img src="https://api.iconify.design/logos:microsoft-power-bi.svg" alt="Power BI"
+                            class="h-8 md:h-12 w-auto opacity-40 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300" />
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Experience Timeline -->
+        <section class="relative px-3 md:px-8 pt-10 md:pt-16 pb-0 md:pb-4 w-full overflow-hidden" id="experience">
+            <!-- Elegant Vanta Particle Background -->
+            <div id="vanta-experience-bg" class="absolute inset-0 z-0 w-full h-full opacity-40"></div>
+            <div class="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
+
+                <!-- Left Column: Vertical Timeline (Cards 1 & 2) -->
+                <div class="w-full relative z-10 pointer-events-none shrink-0 flex flex-col justify-start">
+                    <h2
+                        class="font-headline text-2xl md:text-4xl font-extrabold mb-8 md:mb-12 tracking-tight text-left pointer-events-auto">
+                        Work
+                        <span class="text-primary">Narrative</span>
+                    </h2>
+
+                    <div class="border-l border-outline-variant/30 ml-3 space-y-8 pb-0">
+
+                        <!-- Entry 1 -->
+                        <div class="relative pl-6 md:pl-8 group perspective-1000">
+                            <!-- Timeline Dot Animation -->
+                            <div
+                                class="absolute -left-[13px] top-5 w-6 h-6 rounded-full border-4 border-surface bg-primary z-10 transition-all duration-500 ease-out group-hover:scale-[1.4] group-hover:shadow-[0_0_20px_rgba(137,172,255,0.8)] group-hover:bg-[#dee5ff]">
+                            </div>
+                            <!-- Card Hover FX -->
+                            <div
+                                class="shine-border-wrapper !rounded-2xl relative w-full max-w-[400px] p-4 md:p-5 bg-surface-container/70 backdrop-blur-md border border-outline-variant/10 text-left pointer-events-auto overflow-hidden transition-all duration-500 ease-out group-hover:shadow-[0_10px_40px_rgba(137,172,255,0.2)] group-hover:-translate-y-2 group-hover:border-primary/50 group-hover:bg-white/5">
+
+                                <!-- Internal Glass Glow -->
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none">
+                                </div>
+
+                                <!-- Text Content wrapper to slide on hover -->
+                                <div
+                                    class="relative z-10 transform transition-transform duration-500 group-hover:translate-x-1">
+                                    <span
+                                        class="text-secondary text-[10px] md:text-[11px] font-bold block mb-1 uppercase tracking-wider group-hover:text-primary transition-colors duration-300">2022
+                                        — Present</span>
+                                    <h3 class="text-base md:text-lg font-bold mb-1 text-on-surface">Account Contact
+                                        Center Manager & Internal Systems Architect</h3>
+                                    <p
+                                        class="text-primary-container text-xs md:text-sm font-semibold mb-2 drop-shadow-md">
+                                        Teleperfomance Colombia | Strategic Operations & Automation
+                                    </p>
+                                    <p
+                                        class="text-on-surface-variant text-[11px] md:text-xs leading-relaxed group-hover:text-on-surface transition-colors duration-300">
+                                        <br><strong class="text-secondary">Scale & Leadership:</strong> Managed 400+
+                                        agents and 10 supervisors,
+                                        directly
+                                        negotiating
+                                        KPIs and strategic action plans with corporate stakeholders. <br>
+
+                                        <br><strong class="text-secondary">Process Automation:</strong> Engineered
+                                        internal tools and automated
+                                        data pipelines,
+                                        eliminating manual reporting and significantly reducing agent response times.
+                                        <br>
+
+                                        <br><strong class="text-secondary">EdTech Solutions:</strong> Architected
+                                        interactive web platforms for
+                                        agent onboarding
+                                        and
+                                        continuous supervisor training, accelerating time-to-proficiency.<br>
+
+                                        <br><strong class="text-secondary">Strategic Vision:</strong> Merged operational
+                                        management with custom
+                                        software
+                                        solutions
+                                        to guarantee monthly objective attainment and cost-reduction.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Entry 2 -->
+                        <div class="relative pl-6 md:pl-8 group perspective-1000">
+                            <!-- Timeline Dot Animation -->
+                            <div
+                                class="absolute -left-[13px] top-5 w-6 h-6 rounded-full border-4 border-surface bg-secondary z-10 transition-all duration-500 ease-out group-hover:scale-[1.4] group-hover:shadow-[0_0_20px_rgba(63,255,139,0.5)] group-hover:bg-[#e0ffea]">
+                            </div>
+                            <!-- Card Hover FX -->
+                            <div
+                                class="shine-border-wrapper-soft !rounded-2xl relative w-full max-w-[400px] p-4 md:p-5 bg-surface-container/70 backdrop-blur-md border border-outline-variant/10 text-left pointer-events-auto overflow-hidden transition-all duration-500 ease-out group-hover:shadow-[0_10px_40px_rgba(63,255,139,0.15)] group-hover:-translate-y-2 group-hover:border-secondary/50 group-hover:bg-white/5">
+
+                                <!-- Internal Glass Glow -->
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-br from-secondary/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none">
+                                </div>
+
+                                <div
+                                    class="relative z-10 transform transition-transform duration-500 group-hover:translate-x-1">
+                                    <span
+                                        class="text-secondary text-[10px] md:text-[11px] font-bold block mb-1 uppercase tracking-wider group-hover:text-primary transition-colors duration-300">2019
+                                        — 2022</span>
+                                    <h3 class="text-base md:text-lg font-bold mb-1 text-on-surface">Full Stack Developer
+                                    </h3>
+                                    <p
+                                        class="text-primary-container text-xs md:text-sm font-semibold mb-2 drop-shadow-md">
+                                        Nova Creative Agency</p>
+                                    <p
+                                        class="text-on-surface-variant text-[11px] md:text-xs leading-relaxed group-hover:text-on-surface transition-colors duration-300">
+                                        <br><strong class="text-secondary">Team Leadership:</strong> Led and mentored
+                                        high-performance teams of up to 40 agents, fostering a culture of continuous
+                                        improvement through structured coaching.
+                                        <br>
+
+                                        <br><strong class="text-secondary">Data-Driven Action Plans:</strong> Designed
+                                        and implemented strategic performance frameworks to bridge operational gaps and
+                                        consistently exceed Service Level Agreements (SLAs).
+                                        <br>
+
+                                        <br><strong class="text-secondary">Performance Analytics:</strong> Developed
+                                        internal reporting tools to track team progress, improving the accuracy of
+                                        performance forecasting and operational metrics.
+                                        <br>
+
+                                        <br><strong class="text-secondary">Operational Excellence:</strong> Identified
+                                        and eliminated workflow bottlenecks, ensuring seamless service delivery and
+                                        high-quality standards across the account.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Particle Text Canvas Container -->
+                    <div class="relative mt-0 pointer-events-none" style="height: 100px;">
+                        <style>
+                            .custom-particle-stretch {
+                                position: absolute;
+                                top: 0;
+                                left: 0;
+                                right: 0;
+                                bottom: 0;
+                                z-index: 10;
+                            }
+
+                            @media (min-width: 1024px) {
+                                .custom-particle-stretch {
+                                    right: -32%;
+                                }
+                            }
+                        </style>
+                        <div id="particle-text-container"
+                            class="pointer-events-auto overflow-hidden group custom-particle-stretch">
+                            <canvas id="particle-text-canvas"
+                                class="w-full h-full mix-blend-screen opacity-90 group-hover:opacity-100 transition-opacity duration-500"></canvas>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Column: Robot and Card 3 -->
+                <div class="w-full relative z-0 flex flex-col justify-between gap-12">
+
+                    <!-- 3D Spline Robot (now visible on mobile as well) -->
+                    <div class="w-full relative h-[40vh] md:h-[50vh] lg:h-[600px] z-0 flex items-center justify-center">
+                        <div class="w-full h-full flex items-center justify-center opacity-100 transform -translate-y-8 md:-translate-y-[60px] lg:-translate-y-[110px]"
+                            style="filter: drop-shadow(0 0 40px rgba(137,172,255,0.2));">
+                            <spline-viewer url="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
+                                class="absolute w-[150%] h-full pointer-events-auto transform scale-[1.1] origin-center"
+                                style="background: transparent; clip-path: polygon(0% 0%, 100% 0%, 100% calc(100% - 70px), calc(100% - 200px) calc(100% - 70px), calc(100% - 200px) 100%, 0% 100%);"></spline-viewer>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 Custom Margin Fix -->
+                    <style>
+                        @media (min-width: 1024px) {
+                            .custom-card-3-lift {
+                                margin-top: -350px !important;
+                                transform: translate(-38px, -4px);
+                            }
+                        }
+                    </style>
+                    <!-- Card 3 -->
+                    <div class="w-full relative z-10 flex items-end lg:justify-end pb-8 custom-card-3-lift">
+                        <div class="relative pl-6 md:pl-8 lg:pl-0 group perspective-1000 w-full">
+                            <div
+                                class="shine-border-wrapper !rounded-2xl relative w-full max-w-[420px] p-4 md:p-5 bg-surface-container/70 backdrop-blur-md border border-outline-variant/10 text-left pointer-events-auto overflow-hidden transition-all duration-500 ease-out group-hover:shadow-[0_10px_40px_rgba(255,255,255,0.1)] group-hover:-translate-y-2 group-hover:border-white/30 group-hover:bg-white/5 mx-auto lg:ml-auto lg:mr-0">
+
+                                <!-- Internal Glass Glow -->
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none">
+                                </div>
+
+                                <div
+                                    class="relative z-10 transform transition-transform duration-500 group-hover:translate-x-1">
+                                    <span
+                                        class="text-secondary text-[10px] md:text-[11px] font-bold block mb-1 uppercase tracking-wider group-hover:text-white transition-colors duration-300">2017
+                                        — 2019</span>
+                                    <h3 class="text-base md:text-lg font-bold mb-1 text-on-surface">Junior Web Engineer
+                                    </h3>
+                                    <p
+                                        class="text-primary-container text-xs md:text-sm font-semibold mb-2 drop-shadow-md">
+                                        StartUp Labs</p>
+                                    <p
+                                        class="text-on-surface-variant text-[11px] md:text-xs leading-relaxed group-hover:text-on-surface transition-colors duration-300">
+                                        <br><strong class="text-secondary">Full-Stack Development:</strong> Engineered a
+                                        "Gym Management System" (ZonaFit) and an "HR CRUD" using Python and Flask,
+                                        implementing complete database integration and user lifecycle management.
+                                        <br>
+
+                                        <br><strong class="text-secondary">API Integration & Architecture:</strong>
+                                        Developed a "Dragon Ball Z API" project and "Django Songs" platform, focusing on
+                                        clean data consumption and responsive interface design.
+                                        <br>
+
+                                        <br><strong class="text-secondary">Data Visualization:</strong> Architected a
+                                        "Pet Management System" that integrates charts and analytics to track welfare
+                                        metrics and adoption trends.
+                                        <br>
+
+                                        <br><strong class="text-secondary">Educational Platforms:</strong> Built "Flask
+                                        Academy," a system for managing student and library records, optimizing
+                                        administrative workflows through custom software.
+                                        <br><br>
+                                        <a href="https://github.com/Williamalaperivera?tab=repositories" target="_blank"
+                                            class="text-secondary hover:text-primary transition-colors duration-300"><strong>👉
+                                                View All Projects on GitHub</strong></a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+        </section>
+
+        <!-- Projects Bento Grid -->
+        <section class="px-8 py-12 md:py-16 bg-surface-container-lowest relative overflow-hidden" id="projects">
+            <!-- Universe Animation Background -->
+            <div class="absolute inset-0 z-0 pointer-events-none opacity-60 mix-blend-screen"
+                style="background: radial-gradient(ellipse at bottom, rgba(137, 172, 255, 0.08) 0%, transparent 80%);">
+                <div id="stars1"></div>
+                <div id="stars2"></div>
+                <div id="stars3"></div>
+            </div>
+
+            <div class="max-w-7xl mx-auto relative z-10">
+                <div class="flex justify-between items-end mb-10 md:mb-12">
+                    <div>
+                        <h2 class="font-headline text-3xl md:text-4xl font-extrabold tracking-tight">Recent <span
+                                class="text-primary">Builds</span></h2>
+                        <p class="text-on-surface-variant mt-2">Experimental labs and commercial solutions.</p>
+                    </div>
+                    <a class="text-primary-dim font-bold text-sm underline-offset-8 underline decoration-primary/30 hover:decoration-primary transition-all"
+                        href="https://github.com/Williamalaperivera?tab=repositories" target="_blank">View Github
+                        Archive</a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                    <!-- Project 1 (Large) -->
+                    <div class="md:col-span-8 group glowing-border-wrapper">
+                        <div class="glow-clip glow-1"></div>
+                        <div class="glow-clip glow-2"></div>
+                        <div class="glow-clip glow-3"></div>
+
+                        <div class="glowing-border-inner">
+                            <div class="aspect-video w-full overflow-hidden shrink-0">
+                                <img alt="Fletflix Project"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                    data-alt="Fletflix Movie Application Interface"
+                                    src="./imgFundation/fletflix_project.png" />
+                            </div>
+                            <div class="p-8 flex-1">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div class="flex-1">
+                                        <h3 class="text-2xl font-bold text-on-surface">Fletflix</h3>
+                                        <div class="flex flex-wrap gap-2 mt-2">
+                                            <span
+                                                class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container text-[10px] font-bold hover:bg-secondary hover:text-on-secondary transition-colors cursor-default">Flet</span>
+                                            <span
+                                                class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container text-[10px] font-bold hover:bg-primary hover:text-on-primary transition-colors cursor-default">MySQL</span>
+                                            <span
+                                                class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface text-[10px] font-bold hover:bg-outline-variant hover:text-on-surface transition-colors cursor-default">SQLAlchemy</span>
+                                            <span
+                                                class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container text-[10px] font-bold hover:bg-secondary hover:text-on-secondary transition-colors cursor-default">Alembic</span>
+                                            <span
+                                                class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface text-[10px] font-bold hover:bg-outline-variant hover:text-on-surface transition-colors cursor-default">Dotenv</span>
+                                        </div>
+                                    </div>
+                                    <a class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all flex-shrink-0 ml-4"
+                                        href="https://github.com/Williamalaperivera/flet_peliculas" target="_blank">
+                                        <span class="material-symbols-outlined">link</span>
+                                    </a>
+                                </div>
+                                <p class="text-on-surface-variant text-sm leading-relaxed max-w-xl">
+                                    A full-stack movie application built entirely in Python using Flet. It features a
+                                    robust MySQL backend, SQLAlchemy for ORM modeling, seamless Alembic migrations, and
+                                    secure environment management.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 (Small) -->
+                    <div class="md:col-span-4 group glowing-border-wrapper">
+                        <div class="glow-clip glow-1"></div>
+                        <div class="glow-clip glow-2"></div>
+                        <div class="glow-clip glow-3"></div>
+
+                        <div class="glowing-border-inner">
+                            <div class="aspect-square w-full overflow-hidden shrink-0">
+                                <img alt="Django Songs Project"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                    data-alt="Django Songs Web Application Interface"
+                                    src="./imgFundation/Django_Songs.png" />
+                            </div>
+                            <div class="p-6 flex-1 flex flex-col justify-center">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="text-xl font-bold text-on-surface">Django Songs</h3>
+                                    <a class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all flex-shrink-0 ml-2"
+                                        href="https://github.com/Williamalaperivera/Django_App_-Music_Songs"
+                                        target="_blank">
+                                        <span class="material-symbols-outlined text-[18px]">link</span>
+                                    </a>
+                                </div>
+                                <p class="text-on-surface-variant text-[11px] leading-relaxed mb-4">
+                                    Full-stack music web application integrating the Deezer API to search and manage
+                                    songs dynamically.
+                                </p>
+                                <div class="flex flex-wrap gap-1 mt-auto">
+                                    <span
+                                        class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container text-[9px] font-bold hover:bg-secondary hover:text-on-secondary transition-colors cursor-default">Python
+                                        + Django</span>
+                                    <span
+                                        class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface text-[9px] font-bold hover:bg-outline-variant hover:text-on-surface transition-colors cursor-default">HTML/JS
+                                        + BS5</span>
+                                    <span
+                                        class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container text-[9px] font-bold hover:bg-primary hover:text-on-primary transition-colors cursor-default">MySQL
+                                        + PyMySQL</span>
+                                    <span
+                                        class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface text-[9px] font-bold hover:bg-outline-variant hover:text-on-surface transition-colors cursor-default">Deezer
+                                        API</span>
+                                    <span
+                                        class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container text-[9px] font-bold hover:bg-secondary hover:text-on-secondary transition-colors cursor-default">django-environ</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 (Small) -->
+                    <div class="md:col-span-4 group glowing-border-wrapper">
+                        <div class="glow-clip glow-1"></div>
+                        <div class="glow-clip glow-2"></div>
+                        <div class="glow-clip glow-3"></div>
+
+                        <div class="glowing-border-inner p-6 flex flex-col justify-between h-full">
+                            <div>
+                                <div
+                                    class="w-full h-32 mb-4 overflow-hidden rounded-[8px] shrink-0 border border-outline-variant/10">
+                                    <img alt="App RH React Project"
+                                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                                        data-alt="React Human Resources App Interface"
+                                        src="./imgFundation/RH_Project.png" />
+                                </div>
+                                <div class="flex justify-between items-start mb-2">
+                                    <h3 class="text-xl font-bold text-on-surface">App RH React</h3>
+                                    <a class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all flex-shrink-0 ml-2"
+                                        href="https://github.com/Williamalaperivera/App_Rh_react" target="_blank">
+                                        <span class="material-symbols-outlined text-[18px]">link</span>
+                                    </a>
+                                </div>
+                                <p class="text-on-surface-variant text-[11px] leading-relaxed mb-4">
+                                    A Human Resources management system using React 19, Vite, and Axios with a simulated
+                                    json-server backend.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap gap-1 mt-auto">
+                                <span
+                                    class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container text-[8px] font-bold hover:bg-primary hover:text-on-primary transition-colors cursor-default">React
+                                    19 + Vite</span>
+                                <span
+                                    class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container text-[8px] font-bold hover:bg-secondary hover:text-on-secondary transition-colors cursor-default">React
+                                    Router DOM</span>
+                                <span
+                                    class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface text-[8px] font-bold hover:bg-outline-variant hover:text-on-surface transition-colors cursor-default">Axios</span>
+                                <span
+                                    class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container text-[8px] font-bold hover:bg-primary hover:text-on-primary transition-colors cursor-default">Number
+                                    Format</span>
+                                <span
+                                    class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface text-[8px] font-bold hover:bg-outline-variant hover:text-on-surface transition-colors cursor-default">Bootstrap
+                                    5.3</span>
+                                <span
+                                    class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container text-[8px] font-bold hover:bg-secondary hover:text-on-secondary transition-colors cursor-default">json-server</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4 (Medium) -->
+                    <div class="md:col-span-8 group glowing-border-wrapper">
+                        <div class="glow-clip glow-1"></div>
+                        <div class="glow-clip glow-2"></div>
+                        <div class="glow-clip glow-3"></div>
+
+                        <div class="glowing-border-inner flex flex-col md:flex-row h-full">
+                            <div class="flex-1 p-5 pb-6 md:p-8 flex flex-col justify-center order-2 md:order-1">
+                                <h3 class="text-xl md:text-2xl font-bold text-on-surface mb-2">Dragon Ball API</h3>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <span
+                                        class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container text-[10px] font-bold">JavaScript</span>
+                                    <span
+                                        class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container text-[10px] font-bold">HTML</span>
+                                    <span
+                                        class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface text-[10px] font-bold">CSS</span>
+                                    <span
+                                        class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container text-[10px] font-bold">DragonBall
+                                        Z API</span>
+                                </div>
+                                <p class="text-on-surface-variant text-sm leading-relaxed mb-4 md:mb-6">
+                                    An interactive web application connecting to a live Dragon Ball API to visually
+                                    display characters, transformations, and power levels dynamically.
+                                </p>
+                                <div class="flex flex-wrap gap-4 mt-auto">
+                                    <a href="https://williamalaperivera.github.io/apiDragonBallZ/" target="_blank"
+                                        class="evervault-btn group/btn relative overflow-hidden text-xs font-bold px-6 py-3 rounded-full bg-primary text-on-primary shadow-lg hover:shadow-primary/30 transition-all flex items-center justify-center">
+                                        <span class="relative z-10 pointer-events-none flex items-center gap-2">
+                                            <span class="material-symbols-outlined text-sm">visibility</span>
+                                            Live Demo
+                                        </span>
+                                        <div
+                                            class="evervault-canvas absolute inset-0 opacity-0 group-hover/btn:opacity-100 transition-opacity duration-300 pointer-events-none">
+                                            <div
+                                                class="absolute inset-0 bg-gradient-to-r from-secondary to-primary mix-blend-overlay opacity-50">
+                                            </div>
+                                            <div
+                                                class="evervault-text absolute -inset-4 text-[8px] font-mono leading-none text-white opacity-70 mix-blend-overlay break-all">
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <div
+                                class="flex-1 overflow-hidden order-1 md:order-2 shrink-0 min-h-[50%] md:min-h-0 border-l border-outline-variant/10">
+                                <img alt="Dragon Ball API Project"
+                                    class="w-full h-full object-cover group-hover:rotate-3 group-hover:scale-110 transition-transform duration-700"
+                                    data-alt="Dragon Ball Characters Interface"
+                                    src="./imgFundation/apiDragonBall.png" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Education Section -->
+        <section class="py-12 md:py-16 w-full overflow-hidden relative" id="education">
+            <div class="max-w-7xl mx-auto px-8 mb-10">
+                <h2 class="font-headline text-3xl md:text-4xl font-extrabold tracking-tight">Academic <span
+                        class="text-secondary">Foundation</span></h2>
+            </div>
+
+            <div class="relative w-full overflow-hidden flex" id="education-carousel">
+                <!-- Fade Gradients for Premium Look -->
+                <div
+                    class="absolute inset-y-0 left-0 w-16 md:w-48 bg-gradient-to-r from-[#060e20] to-transparent z-10 pointer-events-none">
+                </div>
+                <div
+                    class="absolute inset-y-0 right-0 w-16 md:w-48 bg-gradient-to-l from-[#060e20] to-transparent z-10 pointer-events-none">
+                </div>
+
+                <!-- Track -->
+                <div class="flex gap-4 md:gap-6 lg:gap-8 w-max items-stretch cursor-grab active:cursor-grabbing pl-4 md:pl-8"
+                    id="education-track">
+                    <!-- Cards 1-8 (Set A) -->
+                    <div
+                        class="w-[280px] md:w-[320px] lg:w-[380px] shrink-0 bg-surface-container-high rounded-2xl overflow-hidden border border-outline-variant/10 group transition-all duration-500 hover:scale-[1.03] hover:shadow-[0_0_20px_rgba(137,172,255,0.15)] flex flex-col">
+                        <div class="h-40 overflow-hidden shrink-0">
+                            <img alt="TalentoTech BootCamp"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Full Stack TalentoTech" src="./imgFundation/Full_Stack_TalentoTech.png" />
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <span class="text-primary text-[10px] font-bold uppercase tracking-widest block mb-1">Full
+                                Stack Developer</span>
+                            <h4 class="font-bold text-lg mb-4">TalentoTech</h4>
+                            <div class="flex items-center gap-2 text-on-surface-variant text-sm mt-auto">
+                                <span class="material-symbols-outlined text-sm">event</span>
+                                <span>Completed Bootcamp</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="w-[280px] md:w-[320px] lg:w-[380px] shrink-0 bg-surface-container-high rounded-2xl overflow-hidden border border-outline-variant/10 group transition-all duration-500 hover:scale-[1.03] hover:shadow-[0_0_20px_rgba(137,172,255,0.15)] flex flex-col">
+                        <div class="h-40 overflow-hidden shrink-0">
+                            <img alt="Inglés Comunicativo - Tecnisistemas"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Inglés Comunicativo Tecnisistemas"
+                                src="./imgFundation/ingles_tecnisistemas.jpeg" />
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <span
+                                class="text-primary text-[10px] font-bold uppercase tracking-widest block mb-1">Idiomas</span>
+                            <h4 class="font-bold text-lg mb-4">Inglés Comunicativo</h4>
+                            <div class="flex items-center gap-2 text-on-surface-variant text-sm mt-auto">
+                                <span class="material-symbols-outlined text-sm">translate</span>
+                                <span>Instituto Tecnisistemas</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="w-[280px] md:w-[320px] lg:w-[380px] shrink-0 bg-surface-container-high rounded-2xl overflow-hidden border border-outline-variant/10 group transition-all duration-500 hover:scale-[1.03] hover:shadow-[0_0_20px_rgba(137,172,255,0.15)] flex flex-col">
+                        <div class="h-40 overflow-hidden shrink-0">
+                            <img alt="Ganador Hackathon Bogotá"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Ganador Hackathon Bogotá" src="./imgFundation/win_hackaton.png" />
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <span
+                                class="text-primary text-[10px] font-bold uppercase tracking-widest block mb-1">Competencia
+                                Presencial</span>
+                            <h4 class="font-bold text-lg mb-4">Ganador Hackathon Bogotá</h4>
+                            <div class="flex items-center gap-2 text-on-surface-variant text-sm mt-auto">
+                                <span class="material-symbols-outlined text-sm">emoji_events</span>
+                                <span>TalentoTech</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="w-[280px] md:w-[320px] lg:w-[380px] shrink-0 bg-surface-container-high rounded-2xl overflow-hidden border border-outline-variant/10 group transition-all duration-500 hover:scale-[1.03] hover:shadow-[0_0_20px_rgba(137,172,255,0.15)] flex flex-col">
+                        <div class="h-40 overflow-hidden shrink-0">
+                            <img alt="Universidad Javascript de México"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Universidad Javascript" src="./imgFundation/js_certificated_Udemy.png" />
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <span
+                                class="text-primary text-[10px] font-bold uppercase tracking-widest block mb-1">Universidad
+                                Web</span>
+                            <h4 class="font-bold text-lg mb-4">Universidad Javascript de Mexico</h4>
+                            <div class="flex items-center gap-2 text-on-surface-variant text-sm mt-auto">
+                                <span class="material-symbols-outlined text-sm">school</span>
+                                <span>Udemy</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="w-[280px] md:w-[320px] lg:w-[380px] shrink-0 bg-surface-container-high rounded-2xl overflow-hidden border border-outline-variant/10 group transition-all duration-500 hover:scale-[1.03] hover:shadow-[0_0_20px_rgba(137,172,255,0.15)] flex flex-col">
+                        <div class="h-40 overflow-hidden shrink-0">
+                            <img alt="Curso IA Ibero 2025"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Curso IA Ibero" src="./imgFundation/IA_certificated_ibero.png" />
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <span
+                                class="text-primary text-[10px] font-bold uppercase tracking-widest block mb-1">Inteligencia
+                                Artificial</span>
+                            <h4 class="font-bold text-lg mb-4">Curso IA - 2025</h4>
+                            <div class="flex items-center gap-2 text-on-surface-variant text-sm mt-auto">
+                                <span class="material-symbols-outlined text-sm">school</span>
+                                <span>Universidad Iberoamericana</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="w-[280px] md:w-[320px] lg:w-[380px] shrink-0 bg-surface-container-high rounded-2xl overflow-hidden border border-outline-variant/10 group transition-all duration-500 hover:scale-[1.03] hover:shadow-[0_0_20px_rgba(137,172,255,0.15)] flex flex-col">
+                        <div class="h-40 overflow-hidden shrink-0">
+                            <img alt="Curso Power BI - Politécnico Colombiano"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Power BI Politécnico" src="./imgFundation/powerbi_politecnico.png" />
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <span class="text-primary text-[10px] font-bold uppercase tracking-widest block mb-1">Data
+                                Analytics</span>
+                            <h4 class="font-bold text-lg mb-4">Curso de Power BI</h4>
+                            <div class="flex items-center gap-2 text-on-surface-variant text-sm mt-auto">
+                                <span class="material-symbols-outlined text-sm">bar_chart</span>
+                                <span>Politécnico Colombiano</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="w-[280px] md:w-[320px] lg:w-[380px] shrink-0 bg-surface-container-high rounded-2xl overflow-hidden border border-outline-variant/10 group transition-all duration-500 hover:scale-[1.03] hover:shadow-[0_0_20px_rgba(137,172,255,0.15)] flex flex-col">
+                        <div class="h-40 overflow-hidden shrink-0">
+                            <img alt="Curso Excel Avanzado - Politécnico Colombiano"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Excel Avanzado Politécnico" src="./imgFundation/excel_politecnico.png" />
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <span
+                                class="text-primary text-[10px] font-bold uppercase tracking-widest block mb-1">Productividad
+                                Ofimática</span>
+                            <h4 class="font-bold text-lg mb-4">Curso de Excel Avanzado</h4>
+                            <div class="flex items-center gap-2 text-on-surface-variant text-sm mt-auto">
+                                <span class="material-symbols-outlined text-sm">table_chart</span>
+                                <span>Politécnico Colombiano</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="w-[280px] md:w-[320px] lg:w-[380px] shrink-0 bg-surface-container-high rounded-2xl overflow-hidden border border-outline-variant/10 group transition-all duration-500 hover:scale-[1.03] hover:shadow-[0_0_20px_rgba(137,172,255,0.15)] flex flex-col">
+                        <div class="h-40 overflow-hidden shrink-0">
+                            <img alt="Desarrollo Web - Universidad de México"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Software Developer Web Udemy"
+                                src="./imgFundation/software_developer_web.png" />
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <span
+                                class="text-primary text-[10px] font-bold uppercase tracking-widest block mb-1">Universidad
+                                Web</span>
+                            <h4 class="font-bold text-lg mb-4">Desarrollo Web Completo</h4>
+                            <div class="flex items-center gap-2 text-on-surface-variant text-sm mt-auto">
+                                <span class="material-symbols-outlined text-sm">school</span>
+                                <span>Udemy — Univ. de México</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cards 1-8 (Set B for looping perfect flow) -->
+                    <div class="w-[280px] md:w-[320px] lg:w-[380px] shrink-0 bg-surface-container-high rounded-2xl overflow-hidden border border-outline-variant/10 group transition-all duration-500 hover:scale-[1.03] hover:shadow-[0_0_20px_rgba(137,172,255,0.15)] flex flex-col"
+                        aria-hidden="true">
+                        <div class="h-40 overflow-hidden shrink-0">
+                            <img alt="TalentoTech BootCamp"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Full Stack TalentoTech" src="./imgFundation/Full_Stack_TalentoTech.png" />
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <span class="text-primary text-[10px] font-bold uppercase tracking-widest block mb-1">Full
+                                Stack Developer</span>
+                            <h4 class="font-bold text-lg mb-4">TalentoTech</h4>
+                            <div class="flex items-center gap-2 text-on-surface-variant text-sm mt-auto">
+                                <span class="material-symbols-outlined text-sm">event</span>
+                                <span>Completed Bootcamp</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-[280px] md:w-[320px] lg:w-[380px] shrink-0 bg-surface-container-high rounded-2xl overflow-hidden border border-outline-variant/10 group transition-all duration-500 hover:scale-[1.03] hover:shadow-[0_0_20px_rgba(137,172,255,0.15)] flex flex-col"
+                        aria-hidden="true">
+                        <div class="h-40 overflow-hidden shrink-0">
+                            <img alt="Inglés Comunicativo - Tecnisistemas"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Inglés Comunicativo Tecnisistemas"
+                                src="./imgFundation/ingles_tecnisistemas.jpeg" />
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <span
+                                class="text-primary text-[10px] font-bold uppercase tracking-widest block mb-1">Idiomas</span>
+                            <h4 class="font-bold text-lg mb-4">Inglés Comunicativo</h4>
+                            <div class="flex items-center gap-2 text-on-surface-variant text-sm mt-auto">
+                                <span class="material-symbols-outlined text-sm">translate</span>
+                                <span>Instituto Tecnisistemas</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-[280px] md:w-[320px] lg:w-[380px] shrink-0 bg-surface-container-high rounded-2xl overflow-hidden border border-outline-variant/10 group transition-all duration-500 hover:scale-[1.03] hover:shadow-[0_0_20px_rgba(137,172,255,0.15)] flex flex-col"
+                        aria-hidden="true">
+                        <div class="h-40 overflow-hidden shrink-0">
+                            <img alt="Ganador Hackathon Bogotá"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Ganador Hackathon Bogotá" src="./imgFundation/win_hackaton.png" />
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <span
+                                class="text-primary text-[10px] font-bold uppercase tracking-widest block mb-1">Competencia
+                                Presencial</span>
+                            <h4 class="font-bold text-lg mb-4">Ganador Hackathon Bogotá</h4>
+                            <div class="flex items-center gap-2 text-on-surface-variant text-sm mt-auto">
+                                <span class="material-symbols-outlined text-sm">emoji_events</span>
+                                <span>TalentoTech</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-[280px] md:w-[320px] lg:w-[380px] shrink-0 bg-surface-container-high rounded-2xl overflow-hidden border border-outline-variant/10 group transition-all duration-500 hover:scale-[1.03] hover:shadow-[0_0_20px_rgba(137,172,255,0.15)] flex flex-col"
+                        aria-hidden="true">
+                        <div class="h-40 overflow-hidden shrink-0">
+                            <img alt="Universidad Javascript de México"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Universidad Javascript" src="./imgFundation/js_certificated_Udemy.png" />
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <span
+                                class="text-primary text-[10px] font-bold uppercase tracking-widest block mb-1">Universidad
+                                Web</span>
+                            <h4 class="font-bold text-lg mb-4">Universidad Javascript de Mexico</h4>
+                            <div class="flex items-center gap-2 text-on-surface-variant text-sm mt-auto">
+                                <span class="material-symbols-outlined text-sm">school</span>
+                                <span>Udemy</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-[280px] md:w-[320px] lg:w-[380px] shrink-0 bg-surface-container-high rounded-2xl overflow-hidden border border-outline-variant/10 group transition-all duration-500 hover:scale-[1.03] hover:shadow-[0_0_20px_rgba(137,172,255,0.15)] flex flex-col"
+                        aria-hidden="true">
+                        <div class="h-40 overflow-hidden shrink-0">
+                            <img alt="Curso IA Ibero 2025"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Curso IA Ibero" src="./imgFundation/IA_certificated_ibero.png" />
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <span
+                                class="text-primary text-[10px] font-bold uppercase tracking-widest block mb-1">Inteligencia
+                                Artificial</span>
+                            <h4 class="font-bold text-lg mb-4">Curso IA - 2025</h4>
+                            <div class="flex items-center gap-2 text-on-surface-variant text-sm mt-auto">
+                                <span class="material-symbols-outlined text-sm">school</span>
+                                <span>Universidad Iberoamericana</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-[280px] md:w-[320px] lg:w-[380px] shrink-0 bg-surface-container-high rounded-2xl overflow-hidden border border-outline-variant/10 group transition-all duration-500 hover:scale-[1.03] hover:shadow-[0_0_20px_rgba(137,172,255,0.15)] flex flex-col"
+                        aria-hidden="true">
+                        <div class="h-40 overflow-hidden shrink-0">
+                            <img alt="Curso Power BI - Politécnico Colombiano"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Power BI Politécnico" src="./imgFundation/powerbi_politecnico.png" />
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <span class="text-primary text-[10px] font-bold uppercase tracking-widest block mb-1">Data
+                                Analytics</span>
+                            <h4 class="font-bold text-lg mb-4">Curso de Power BI</h4>
+                            <div class="flex items-center gap-2 text-on-surface-variant text-sm mt-auto">
+                                <span class="material-symbols-outlined text-sm">bar_chart</span>
+                                <span>Politécnico Colombiano</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-[280px] md:w-[320px] lg:w-[380px] shrink-0 bg-surface-container-high rounded-2xl overflow-hidden border border-outline-variant/10 group transition-all duration-500 hover:scale-[1.03] hover:shadow-[0_0_20px_rgba(137,172,255,0.15)] flex flex-col"
+                        aria-hidden="true">
+                        <div class="h-40 overflow-hidden shrink-0">
+                            <img alt="Curso Excel Avanzado - Politécnico Colombiano"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Excel Avanzado Politécnico" src="./imgFundation/excel_politecnico.png" />
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <span
+                                class="text-primary text-[10px] font-bold uppercase tracking-widest block mb-1">Productividad
+                                Ofimática</span>
+                            <h4 class="font-bold text-lg mb-4">Curso de Excel Avanzado</h4>
+                            <div class="flex items-center gap-2 text-on-surface-variant text-sm mt-auto">
+                                <span class="material-symbols-outlined text-sm">table_chart</span>
+                                <span>Politécnico Colombiano</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-[280px] md:w-[320px] lg:w-[380px] shrink-0 bg-surface-container-high rounded-2xl overflow-hidden border border-outline-variant/10 group transition-all duration-500 hover:scale-[1.03] hover:shadow-[0_0_20px_rgba(137,172,255,0.15)] flex flex-col"
+                        aria-hidden="true">
+                        <div class="h-40 overflow-hidden shrink-0">
+                            <img alt="Desarrollo Web - Universidad de México"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Software Developer Web Udemy"
+                                src="./imgFundation/software_developer_web.png" />
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <span
+                                class="text-primary text-[10px] font-bold uppercase tracking-widest block mb-1">Universidad
+                                Web</span>
+                            <h4 class="font-bold text-lg mb-4">Desarrollo Web</h4>
+                            <div class="flex items-center gap-2 text-on-surface-variant text-sm mt-auto">
+                                <span class="material-symbols-outlined text-sm">school</span>
+                                <span>Udemy — Univ. Global Mentoring</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Certifictions & Achievements Section -->
+        <section class="w-full px-8 pt-0 pb-20 relative overflow-hidden" id="certifications">
+            <!-- Subtle background accent -->
+            <div
+                class="absolute top-1/2 left-1/4 w-[400px] h-[400px] bg-primary/5 blur-[100px] rounded-full pointer-events-none -translate-y-1/2 -translate-x-1/2">
+            </div>
+
+            <div class="max-w-7xl mx-auto relative z-10">
+                <!-- Section Header -->
+                <div class="text-center mb-16 cert-header">
+                    <h2 class="font-headline text-3xl md:text-4xl font-extrabold tracking-tight mb-4 text-on-surface">
+                        Google-Certified Skills (18 Badges Earned)</h2>
+                    <p class="text-on-surface-variant max-w-2xl mx-auto text-lg">Verified achievements and continuous
+                        learning</p>
+                </div>
+
+                <!-- Grid -->
+                <!-- Desktop: 3-4, Tablet: 2, Mobile: 1 -->
+                <div
+                    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 certifications-grid perspective-1000">
+
+                    <!-- Card 1 -->
+                    <div class="cert-wrapper w-full relative">
+                        <!-- Glassmorphism Container with float hook -->
+                        <div
+                            class="shine-border-wrapper !rounded-3xl cert-card group relative w-full h-full bg-white/5 backdrop-blur-xl border border-white/10 text-left pointer-events-auto overflow-hidden transition-[transform,box-shadow,background-color] duration-500 hover:scale-[1.04] hover:shadow-[0_0_40px_rgba(137,172,255,0.2)] hover:bg-white/10 flex flex-col items-center text-center p-8">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
+                            </div>
+
+                            <div
+                                class="w-full h-48 mb-6 shrink-0 relative z-10 transition-transform duration-500 group-hover:scale-[1.05]">
+                                <img alt="APIs on Google Cloud Badge"
+                                    class="w-full h-full object-cover rounded-2xl shadow-lg border border-white/5"
+                                    src="./imgFundation/apisOnGoogleCloud.png" />
+                            </div>
+
+                            <div class="flex flex-col flex-1 relative z-10 w-full mb-6">
+                                <h4 class="font-bold text-[17px] mb-2 text-on-surface leading-snug">APIs on Google Cloud
+                                </h4>
+                                <div class="flex items-center justify-center gap-2 text-on-surface-variant">
+                                    <span class="material-symbols-outlined text-sm text-secondary">verified</span>
+                                    <span class="text-xs font-medium tracking-widest uppercase">Google</span>
+                                </div>
+                            </div>
+
+                            <a href="https://www.skills.google/public_profiles/f004ddf4-e321-4325-a279-7c34ac459802/badges/17285612"
+                                target="_blank"
+                                class="mt-auto px-6 py-2.5 rounded-full border border-primary/30 text-primary text-sm font-bold transition-all duration-300 hover:bg-primary hover:text-on-primary hover:shadow-[0_0_15px_rgba(137,172,255,0.4)] z-10 relative">
+                                View Credential
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="cert-wrapper w-full relative">
+                        <div
+                            class="shine-border-wrapper !rounded-3xl cert-card group relative w-full h-full bg-white/5 backdrop-blur-xl border border-white/10 text-left pointer-events-auto overflow-hidden transition-[transform,box-shadow,background-color] duration-500 hover:scale-[1.04] hover:shadow-[0_0_40px_rgba(137,172,255,0.2)] hover:bg-white/10 flex flex-col items-center text-center p-8">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-bl from-secondary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
+                            </div>
+
+                            <div
+                                class="w-full h-48 mb-6 shrink-0 relative z-10 transition-transform duration-500 group-hover:scale-[1.05]">
+                                <img alt="Build Security in Google Cloud Badge"
+                                    class="w-full h-full object-cover rounded-2xl shadow-lg border border-white/5"
+                                    src="./imgFundation/buildSecurity_google_cloud.png" />
+                            </div>
+
+                            <div class="flex flex-col flex-1 relative z-10 w-full mb-6">
+                                <h4 class="font-bold text-[17px] mb-2 text-on-surface leading-snug">Build Security in
+                                    Google Cloud</h4>
+                                <div class="flex items-center justify-center gap-2 text-on-surface-variant">
+                                    <span class="material-symbols-outlined text-sm text-secondary">verified</span>
+                                    <span class="text-xs font-medium tracking-widest uppercase">Google</span>
+                                </div>
+                            </div>
+
+                            <a href="https://www.skills.google/public_profiles/f004ddf4-e321-4325-a279-7c34ac459802/badges/17277684"
+                                target="_blank"
+                                class="mt-auto px-6 py-2.5 rounded-full border border-primary/30 text-primary text-sm font-bold transition-all duration-300 hover:bg-primary hover:text-on-primary hover:shadow-[0_0_15px_rgba(137,172,255,0.4)] z-10 relative">
+                                View Credential
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="cert-wrapper w-full relative">
+                        <div
+                            class="shine-border-wrapper !rounded-3xl cert-card group relative w-full h-full bg-white/5 backdrop-blur-xl border border-white/10 text-left pointer-events-auto overflow-hidden transition-[transform,box-shadow,background-color] duration-500 hover:scale-[1.04] hover:shadow-[0_0_40px_rgba(137,172,255,0.2)] hover:bg-white/10 flex flex-col items-center text-center p-8">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
+                            </div>
+
+                            <div
+                                class="w-full h-48 mb-6 shrink-0 relative z-10 transition-transform duration-500 group-hover:scale-[1.05]">
+                                <img alt="Infrastructure Modernization Badge"
+                                    class="w-full h-full object-cover rounded-2xl shadow-lg border border-white/5"
+                                    src="./imgFundation/Infrastructure_modernization.png" />
+                            </div>
+
+                            <div class="flex flex-col flex-1 relative z-10 w-full mb-6">
+                                <h4 class="font-bold text-[17px] mb-2 text-on-surface leading-snug">Infrastructure
+                                    Modernization</h4>
+                                <div class="flex items-center justify-center gap-2 text-on-surface-variant">
+                                    <span class="material-symbols-outlined text-sm text-secondary">verified</span>
+                                    <span class="text-xs font-medium tracking-widest uppercase">Google</span>
+                                </div>
+                            </div>
+
+                            <a href="https://www.skills.google/public_profiles/f004ddf4-e321-4325-a279-7c34ac459802/badges/17277255"
+                                target="_blank"
+                                class="mt-auto px-6 py-2.5 rounded-full border border-primary/30 text-primary text-sm font-bold transition-all duration-300 hover:bg-primary hover:text-on-primary hover:shadow-[0_0_15px_rgba(137,172,255,0.4)] z-10 relative">
+                                View Credential
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="cert-wrapper w-full relative">
+                        <div
+                            class="shine-border-wrapper !rounded-3xl cert-card group relative w-full h-full bg-white/5 backdrop-blur-xl border border-white/10 text-left pointer-events-auto overflow-hidden transition-[transform,box-shadow,background-color] duration-500 hover:scale-[1.04] hover:shadow-[0_0_40px_rgba(137,172,255,0.2)] hover:bg-white/10 flex flex-col items-center text-center p-8">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-tl from-secondary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
+                            </div>
+
+                            <div
+                                class="w-full h-48 mb-6 shrink-0 relative z-10 transition-transform duration-500 group-hover:scale-[1.05]">
+                                <img alt="Cloud Load Balancing Badge"
+                                    class="w-full h-full object-cover rounded-2xl shadow-lg border border-white/5"
+                                    src="./imgFundation/Implementing_Cloud Load_Balancing_for_Compute_Engine.png" />
+                            </div>
+
+                            <div class="flex flex-col flex-1 relative z-10 w-full mb-6">
+                                <h4 class="font-bold text-[17px] mb-2 text-on-surface leading-snug">Implementing Cloud
+                                    Load Balancing</h4>
+                                <div class="flex items-center justify-center gap-2 text-on-surface-variant">
+                                    <span class="material-symbols-outlined text-sm text-secondary">verified</span>
+                                    <span class="text-xs font-medium tracking-widest uppercase">Google</span>
+                                </div>
+                            </div>
+
+                            <a href="https://www.skills.google/public_profiles/f004ddf4-e321-4325-a279-7c34ac459802/badges/17265958"
+                                target="_blank"
+                                class="mt-auto px-6 py-2.5 rounded-full border border-primary/30 text-primary text-sm font-bold transition-all duration-300 hover:bg-primary hover:text-on-primary hover:shadow-[0_0_15px_rgba(137,172,255,0.4)] z-10 relative">
+                                View Credential
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- CTA Button -->
+                <div class="mt-16 text-center reveal-cta-wrapper">
+                    <a href="https://www.skills.google/public_profiles/f004ddf4-e321-4325-a279-7c34ac459802"
+                        target="_blank" rel="noopener noreferrer"
+                        class="reveal-cta evervault-btn group relative overflow-hidden bg-primary text-on-primary px-8 py-4 rounded-full font-bold hover:shadow-[0_0_30px_rgba(137,172,255,0.4)] transition-all inline-flex items-center justify-center">
+                        <span
+                            class="relative z-10 pointer-events-none w-full h-full flex items-center justify-center gap-2">View
+                            all certifications <span
+                                class="material-symbols-outlined text-xl">arrow_forward</span></span>
+                        <div
+                            class="evervault-canvas absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-r from-secondary to-primary mix-blend-overlay opacity-50">
+                            </div>
+                            <div
+                                class="evervault-text absolute -inset-4 text-[8px] font-mono leading-none text-white opacity-70 mix-blend-overlay break-all">
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hobbies Section -->
+        <section class="px-8 py-8 md:py-12 bg-surface-container-low overflow-hidden" id="hobbies">
+            <div class="max-w-7xl mx-auto relative">
+                <div class="absolute -right-40 -top-40 w-80 h-80 bg-secondary/10 blur-[100px] rounded-full"></div>
+                <h2
+                    class="font-headline text-3xl md:text-4xl lg:text-5xl font-extrabold mb-6 md:mb-8 tracking-tight text-center leading-[1.1]">
+                    <span class="block">Beyond</span>
+                    <span class="block text-secondary mt-1 md:mt-2">The Terminal</span>
+                </h2>
+                <div class="flex flex-wrap justify-center gap-6 md:gap-10">
+                    <!-- Mtn Motorcycle -->
+                    <div class="text-center group">
+                        <div class="w-14 h-14 md:w-20 md:h-20 mx-auto rounded-2xl bg-surface-container-high flex items-center justify-center mb-3 md:mb-4 transition-transform border border-outline-variant/10 shadow-[0_10px_30px_rgba(0,0,0,0.2)]"
+                            data-tilt data-tilt-max="25" data-tilt-speed="400" data-tilt-perspective="500"
+                            data-tilt-glare="true" data-tilt-max-glare="0.3" style="transform-style: preserve-3d;">
+                            <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Motorcycle/3D/motorcycle_3d.png"
+                                alt="Motorcycle 3D Icon"
+                                class="w-full h-full object-contain drop-shadow-2xl transition-transform duration-300"
+                                style="transform: translateZ(40px) scale(1.4);" />
+                        </div>
+                        <span class="font-bold text-xs md:text-sm">Mtn Motorcycle</span>
+                    </div>
+                    <!-- Play Games -->
+                    <div class="text-center group">
+                        <div class="w-14 h-14 md:w-20 md:h-20 mx-auto rounded-2xl bg-surface-container-high flex items-center justify-center mb-3 md:mb-4 transition-transform border border-outline-variant/10 shadow-[0_10px_30px_rgba(0,0,0,0.2)]"
+                            data-tilt data-tilt-max="25" data-tilt-speed="400" data-tilt-perspective="500"
+                            data-tilt-glare="true" data-tilt-max-glare="0.3" style="transform-style: preserve-3d;">
+                            <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Video%20game/3D/video_game_3d.png"
+                                alt="Play Games 3D Icon"
+                                class="w-full h-full object-contain drop-shadow-2xl transition-transform duration-300"
+                                style="transform: translateZ(40px) scale(1.4);" />
+                        </div>
+                        <span class="font-bold text-xs md:text-sm">Play Games</span>
+                    </div>
+                    <!-- Read Books -->
+                    <div class="text-center group">
+                        <div class="w-14 h-14 md:w-20 md:h-20 mx-auto rounded-2xl bg-surface-container-high flex items-center justify-center mb-3 md:mb-4 transition-transform border border-outline-variant/10 shadow-[0_10px_30px_rgba(0,0,0,0.2)]"
+                            data-tilt data-tilt-max="25" data-tilt-speed="400" data-tilt-perspective="500"
+                            data-tilt-glare="true" data-tilt-max-glare="0.3" style="transform-style: preserve-3d;">
+                            <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Books/3D/books_3d.png"
+                                alt="Read Books 3D Icon"
+                                class="w-full h-full object-contain drop-shadow-2xl transition-transform duration-300"
+                                style="transform: translateZ(40px) scale(1.4);" />
+                        </div>
+                        <span class="font-bold text-xs md:text-sm">Read Books</span>
+                    </div>
+                    <!-- World Travel -->
+                    <div class="text-center group">
+                        <div class="w-14 h-14 md:w-20 md:h-20 mx-auto rounded-2xl bg-surface-container-high flex items-center justify-center mb-3 md:mb-4 transition-transform border border-outline-variant/10 shadow-[0_10px_30px_rgba(0,0,0,0.2)]"
+                            data-tilt data-tilt-max="25" data-tilt-speed="400" data-tilt-perspective="500"
+                            data-tilt-glare="true" data-tilt-max-glare="0.3" style="transform-style: preserve-3d;">
+                            <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Airplane/3D/airplane_3d.png"
+                                alt="World Travel 3D Icon"
+                                class="w-full h-full object-contain drop-shadow-2xl transition-transform duration-300"
+                                style="transform: translateZ(40px) scale(1.4);" />
+                        </div>
+                        <span class="font-bold text-xs md:text-sm">World Travel</span>
+                    </div>
+                    <!-- Go to the gym -->
+                    <div class="text-center group">
+                        <div class="w-14 h-14 md:w-20 md:h-20 mx-auto rounded-2xl bg-surface-container-high flex items-center justify-center mb-3 md:mb-4 transition-transform border border-outline-variant/10 shadow-[0_10px_30px_rgba(0,0,0,0.2)]"
+                            data-tilt data-tilt-max="25" data-tilt-speed="400" data-tilt-perspective="500"
+                            data-tilt-glare="true" data-tilt-max-glare="0.3" style="transform-style: preserve-3d;">
+                            <img src="https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Person%20lifting%20weights/Default/3D/person_lifting_weights_3d_default.png"
+                                alt="Go to the gym 3D Icon"
+                                class="w-full h-full object-contain drop-shadow-2xl transition-transform duration-300"
+                                style="transform: translateZ(40px) scale(1.4);" />
+                        </div>
+                        <span class="font-bold text-xs md:text-sm">Go to the gym</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Contact Section -->
+        <section class="relative w-full overflow-hidden px-8 py-16 lg:py-20" id="contact">
+            <!-- Three.js Dotted Surface Background Container -->
+            <div id="dotted-canvas-container"
+                class="absolute inset-0 z-0 pointer-events-none opacity-60 mix-blend-screen bg-[radial-gradient(ellipse_at_center,rgba(0,220,253,0.05),transparent_50%)]">
+            </div>
+
+            <div class="relative z-10 max-w-4xl mx-auto text-center">
+                <h2 class="font-headline text-4xl md:text-6xl font-extrabold mb-8 tracking-tighter">Ready to Build <span
+                        class="text-primary">Something Great?</span></h2>
+                <p class="text-on-surface-variant text-lg mb-12">Currently open to new projects and permanent roles.
+                    Let's
+                    create the future of the web together.</p>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-6">
+                    <a class="evervault-btn group relative overflow-hidden w-full md:w-auto px-8 py-4 rounded-full bg-primary text-on-primary font-bold flex items-center justify-center gap-3 hover:shadow-[0_0_30px_rgba(137,172,255,0.4)] transition-all"
+                        href="mailto:williamjoel273@gmail.com?subject=Propuesta%20de%20Contrataci%C3%B3n%20-%20William%20Alape&amp;body=Hola%20William,%20vimos%20tu%20portafolio%20y%20nos%20gustar%C3%ADa%20ponernos%20en%20contacto%20para%20contratar%20tus%20servicios."
+                        target="_blank" rel="noopener noreferrer">
+                        <span class="relative z-10 pointer-events-none flex items-center justify-center gap-3"><span
+                                class="material-symbols-outlined">mail</span>Email Me</span>
+                        <div
+                            class="evervault-canvas absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-r from-secondary to-primary mix-blend-overlay opacity-50">
+                            </div>
+                            <div
+                                class="evervault-text absolute -inset-4 text-[8px] font-mono leading-none text-white opacity-70 mix-blend-overlay break-all">
+                            </div>
+                        </div>
+                    </a>
+                    <a class="evervault-btn group relative overflow-hidden w-full md:w-auto px-8 py-4 rounded-full bg-secondary-container text-on-secondary-container font-bold flex items-center justify-center gap-3 hover:brightness-110 transition-all"
+                        href="https://w.app/smartappers" target="_blank" rel="noopener noreferrer">
+                        <span class="relative z-10 pointer-events-none flex items-center justify-center gap-3"><svg
+                                class="w-5 h-5 fill-current" viewbox="0 0 24 24">
+                                <path
+                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.94 3.659 1.437 5.634 1.437h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z">
+                                </path>
+                            </svg>WhatsApp Chat</span>
+                        <div
+                            class="evervault-canvas absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-r from-secondary to-primary mix-blend-overlay opacity-50">
+                            </div>
+                            <div
+                                class="evervault-text absolute -inset-4 text-[8px] font-mono leading-none text-white opacity-70 mix-blend-overlay break-all">
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-[#000000] w-full py-12 px-8">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6 max-w-7xl mx-auto">
+            <span class="font-inter text-xs text-[#a3aac4] tracking-widest uppercase">© 2026 William Alape | Designed
+                for Scalability & Human Connection.</span>
+            <div class="flex gap-8">
+                <a class="font-inter text-xs text-[#a3aac4] hover:text-[#89acff] transition-colors"
+                    href="https://github.com/Williamalaperivera" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a class="font-inter text-xs text-[#a3aac4] hover:text-[#89acff] transition-colors"
+                    href="https://www.linkedin.com/in/william-alape-rivera-9b6917304/" target="_blank"
+                    rel="noopener noreferrer">LinkedIn</a>
+                <a class="font-inter text-xs text-[#a3aac4] hover:text-[#89acff] transition-colors"
+                    href="https://w.app/smartappers" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+            <div class="flex items-center gap-2">
+                <div class="w-2 h-2 rounded-full bg-[#00E676]"></div>
+                <span class="text-[10px] text-[#00E676] font-bold uppercase tracking-widest">Software Engineer</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Animations & Smooth Scrolling Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanta/0.5.24/vanta.net.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <!-- Vanilla-Tilt for interactive 3D elements -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
