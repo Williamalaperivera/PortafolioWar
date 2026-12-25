@@ -24,8 +24,8 @@ ul,ol{list-style:none}
 .ico{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:2.4}
 
 /* Títulos: lima sobre negro o azul, azul sobre blanco o lima. Nunca el color del texto. */
-.titular,.obra h3,.otros h3,.otros dt,.grupos h3,.puente h3,.puente dt,.carrera h3,.libre h2{color:var(--lima)}
-.trayecto .titular,.estudios .titular,.caso h3,.caso dt,.compania h3,.puesto h4,.logros dt,.cursos strong,.google h3{color:var(--azul)}
+.titular,.obra h3,.otros h3,.otros dt,.grupos h3,.puente h3,.puente dt,.carrera h3,.libre h2,.cursos strong,.google h3{color:var(--lima)}
+.trayecto .titular,.caso h3,.caso dt,.compania h3,.puesto h4,.logros dt{color:var(--azul)}
 
 /* Animaciones de entrada y salida (main.js pone las clases) */
 .pal,.let{display:inline-block;font-style:normal}
@@ -140,24 +140,25 @@ html[lang=en] .gigante{font-size:min(16.6cqw,33svh)}
 .logros dd{color:#333}
 
 /* Formación */
-.estudios{background:var(--lima);color:#111}
-.estudios :focus-visible,.trayecto :focus-visible,.caso :focus-visible{outline-color:var(--azul)}
-.carrera{display:grid;grid-template-columns:1.1fr 1fr;gap:1rem clamp(1.5rem,4vw,4rem);align-items:center;background:#111;color:#fff;padding:clamp(1.4rem,2.6vw,2.2rem);margin-bottom:clamp(1.5rem,2.6vw,2.2rem)}
+.estudios{background:var(--carbon)}
+.trayecto :focus-visible,.caso :focus-visible{outline-color:var(--azul)}
+.carrera{display:grid;grid-template-columns:1.1fr 1fr;gap:1rem clamp(1.5rem,4vw,4rem);align-items:center;background:var(--azul);color:#fff;padding:clamp(1.4rem,2.6vw,2.2rem);margin-bottom:clamp(1.5rem,2.6vw,2.2rem)}
 .carrera h3{font:400 clamp(1.8rem,3vw,2.6rem)/1.12 var(--titulo);text-transform:uppercase}
 .carrera p{font-size:1.1rem}
 .carrera p:nth-child(2){font-weight:600;margin-bottom:.6rem}
 .carrera p:first-child{font-size:1.3rem;font-weight:700}
-.cursos li{display:grid;grid-template-columns:6.5rem 1fr auto;gap:.25rem 1.5rem;padding:.7rem 0;border-top:2px solid #111;align-items:baseline}
-.cursos li:last-child{border-bottom:2px solid #111}
+.cursos li{display:grid;grid-template-columns:6.5rem 1fr auto;gap:.25rem 1.5rem;padding:.7rem 0;border-top:1px solid #ffffff40;align-items:baseline}
+.cursos li:last-child{border-bottom:1px solid #ffffff40}
 .cursos .anio{font:400 .95rem var(--mono)}
 .cursos strong{font-size:1.05rem;font-weight:700}
 .google{margin-top:clamp(2.5rem,5vw,4rem)}
 .google h3{font:400 clamp(1.6rem,2.4vw,2.1rem)/1.15 var(--titulo);text-transform:uppercase;margin-bottom:1.2rem}
 .insignias{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-bottom:1.5rem}
-.insignias a{display:flex;justify-content:space-between;gap:1rem;height:100%;background:#111;color:#fff;padding:1.1rem;font-weight:600;line-height:1.35;text-decoration:none}
+.insignias a{display:flex;justify-content:space-between;gap:1rem;height:100%;background:var(--carbon-2);color:#fff;padding:1.1rem;font-weight:600;line-height:1.35;text-decoration:none}
 .insignias a:hover{background:var(--azul)}
 
 /* Fuera del trabajo */
+.libre{background:var(--carbon-2)}
 .libre .marco{display:grid;grid-template-columns:auto 1fr;gap:1rem 4rem;align-items:center;padding-block:clamp(2rem,4vw,3.25rem)}
 .libre h2{font:400 clamp(1.6rem,2.4vw,2.1rem)/1.12 var(--titulo);text-transform:uppercase}
 .libre ul{display:flex;flex-wrap:wrap;gap:.4rem 2rem;font-size:1.05rem;font-weight:500}
