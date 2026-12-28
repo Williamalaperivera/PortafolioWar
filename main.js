@@ -52,8 +52,8 @@
 (function () {
   if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var raiz = document.documentElement;
-  var LETRAS = ".gigante, .nombre, .titular, .caso h3, .obra h3, .otros h3, .puente h3, .compania h3, .carrera h3, .google h3, .libre h2, .anios";
-  var PALABRAS = ".puesto h4, .logros dt, .cursos strong, .puente dt, .otros dt, .caso dt, .grupos h3";
+  var LETRAS = ".gigante, .nombre, .titular, .caso h3, .real h3, .obra h3, .otros h3, .puente h3, .compania h3, .carrera h3, .google h3, .libre h2, .anios";
+  var PALABRAS = ".puesto h4, .logros dt, .cursos strong, .puente dt, .otros dt, .caso dt, .real dt, .grupos h3";
   var BLOQUES = ".cargo, .resumen, .datos, .acciones, .cabeza .enlace, .fotos img, .cuerpo > p, .cuerpo dd, .cuerpo .boton, .obra .foto, .obra p, .obra .enlace, .otros dd, .fichas li, .puente dd, .compania p, .logros dd, .carrera p, .cursos .anio, .cursos strong + span, .insignias li, .google > .boton, .libre li, .contacto .marco > div > p, .contacto .boton, .vias a";
 
   // Envuelve cada palabra (y cada letra) sin alterar las etiquetas internas

@@ -25,7 +25,7 @@ ul,ol{list-style:none}
 
 /* Títulos: lima sobre negro o azul, azul sobre blanco o lima. Nunca el color del texto. */
 .titular,.obra h3,.otros h3,.otros dt,.grupos h3,.puente h3,.puente dt,.carrera h3,.libre h2,.cursos strong,.google h3{color:var(--lima)}
-.trayecto .titular,.caso h3,.caso dt,.compania h3,.puesto h4,.logros dt{color:var(--azul)}
+.trayecto .titular,.caso h3,.caso dt,.real h3,.real dt,.compania h3,.puesto h4,.logros dt{color:var(--azul)}
 
 /* Animaciones de entrada y salida (main.js pone las clases) */
 .pal,.let{display:inline-block;font-style:normal}
@@ -102,6 +102,16 @@ html[lang=en] .gigante{font-size:min(16.6cqw,33svh)}
 .caso dt{font-weight:700}
 .tec{font:400 .86rem/1.6 var(--mono)}
 .caso .tec{margin-bottom:1.5rem}
+.reales{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,2vw,1.75rem);margin-top:clamp(1rem,2vw,1.75rem)}
+.real{display:flex;flex-direction:column;background:#fff;color:#111}
+.real .foto{background:var(--carbon);padding:clamp(1rem,2vw,1.75rem) clamp(1rem,2vw,1.75rem) 0}
+.real .foto img{width:100%}
+.real .cuerpo{display:flex;flex-direction:column;flex:1;padding:clamp(1.4rem,2.2vw,2rem)}
+.real h3{font:400 clamp(1.6rem,2.3vw,2rem)/1.12 var(--titulo);text-transform:uppercase;margin-bottom:.7rem}
+.real dl{display:grid;gap:.8rem;margin:1.1rem 0}
+.real dt{font-weight:700}
+.real .tec{margin-bottom:1.4rem}
+.real .boton{margin-top:auto;align-self:start}
 .rejilla{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1rem,2vw,1.75rem);margin-top:clamp(2rem,4vw,3.25rem)}
 .obra{display:flex;flex-direction:column}
 .obra .foto{aspect-ratio:16/10;overflow:hidden;background:#111}
@@ -141,7 +151,7 @@ html[lang=en] .gigante{font-size:min(16.6cqw,33svh)}
 
 /* Formación */
 .estudios{background:var(--carbon)}
-.trayecto :focus-visible,.caso :focus-visible{outline-color:var(--azul)}
+.trayecto :focus-visible,.caso :focus-visible,.real :focus-visible{outline-color:var(--azul)}
 .carrera{display:grid;grid-template-columns:1.1fr 1fr;gap:1rem clamp(1.5rem,4vw,4rem);align-items:center;background:var(--azul);color:#fff;padding:clamp(1.4rem,2.6vw,2.2rem);margin-bottom:clamp(1.5rem,2.6vw,2.2rem)}
 .carrera h3{font:400 clamp(1.8rem,3vw,2.6rem)/1.12 var(--titulo);text-transform:uppercase}
 .carrera p{font-size:1.1rem}
@@ -195,6 +205,7 @@ html[lang=en] .gigante{font-size:min(16.6cqw,33svh)}
   .caso,.dos,.puesto,.carrera,.contacto .marco{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:700px){
+  .reales{grid-template-columns:1fr}
   .portada .marco{min-height:0;gap:0;padding-block:1rem 2.25rem}
   .gigante{font-size:24.2cqw}
   html[lang=en] .gigante{font-size:27cqw}
